@@ -1,0 +1,408 @@
+mysql> SOURCE D:/CTS_sql/RetailIQ-Lite/analytics.sql
+Database changed
+Query OK, 0 rows affected (0.00 sec)
+
++----+-------------+------------+---------+---------+-------+
+| id | category_id | name       | price   | cost    | stock |
++----+-------------+------------+---------+---------+-------+
+|  1 |           1 | Keyboard   | 1200.00 |  800.00 |    15 |
+|  2 |           1 | Mouse      |  600.00 |  350.00 |     4 |
+|  3 |           2 | Notebook   |   80.00 |   45.00 |    40 |
+|  4 |           2 | Pen        |   20.00 |   10.00 |   100 |
+|  5 |           3 | Bottle     |  300.00 |  180.00 |     3 |
+|  6 |           3 | Lunch box  |  450.00 |  280.00 |    20 |
+|  7 |           1 | Headphones | 1500.00 | 1000.00 |     8 |
+|  8 |           2 | Folder     |  100.00 |   60.00 |     0 |
++----+-------------+------------+---------+---------+-------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++--------+-------+
+| name   | stock |
++--------+-------+
+| Folder |     0 |
+| Bottle |     3 |
+| Mouse  |     4 |
++--------+-------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+-------------+
+| name       | category    |
++------------+-------------+
+| Keyboard   | Electronics |
+| Mouse      | Electronics |
+| Headphones | Electronics |
+| Bottle     | Household   |
+| Lunch box  | Household   |
+| Notebook   | Stationery  |
+| Pen        | Stationery  |
+| Folder     | Stationery  |
++------------+-------------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++---------+--------------+
+| revenue | gross_profit |
++---------+--------------+
+| 8440.00 |      3180.00 |
++---------+--------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++---------+---------+
+| month   | revenue |
++---------+---------+
+| 2026-01 | 3000.00 |
+| 2026-02 | 2700.00 |
+| 2026-03 | 2740.00 |
++---------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------+----------+
+| name  | spending |
++-------+----------+
+| Arun  |  3000.00 |
+| Kavin |  2200.00 |
+| Priya |  2040.00 |
+| Meera |   900.00 |
+| Divya |   300.00 |
+| Ravi  |     0.00 |
++-------+----------+
+6 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+-------+
+| name       | units |
++------------+-------+
+| Pen        |    15 |
+| Notebook   |     8 |
+| Mouse      |     3 |
+| Bottle     |     3 |
+| Keyboard   |     2 |
+| Lunch box  |     2 |
+| Headphones |     1 |
++------------+-------+
+7 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+---------+
+| name       | price   |
++------------+---------+
+| Keyboard   | 1200.00 |
+| Mouse      |  600.00 |
+| Headphones | 1500.00 |
++------------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+-----------+
+| customer_id | purchases |
++-------------+-----------+
+|           1 |         2 |
+|           2 |         2 |
+|           3 |         2 |
++-------------+-----------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------+
+| name |
++------+
+| Ravi |
++------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+---------+
+| name        | revenue |
++-------------+---------+
+| Electronics | 5700.00 |
+| Household   | 1800.00 |
+| Stationery  |  940.00 |
++-------------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+---------+------------+
+| customer_id | total   | sales_rank |
++-------------+---------+------------+
+|           1 | 3000.00 |          1 |
+|           3 | 2200.00 |          2 |
+|           2 | 2040.00 |          3 |
+|           4 |  900.00 |          4 |
+|           5 |  300.00 |          5 |
++-------------+---------+------------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----------+------------+---------+-----------------+
+| order_id | order_date | revenue | running_revenue |
++----------+------------+---------+-----------------+
+|        1 | 2026-01-05 | 2400.00 |         2400.00 |
+|        2 | 2026-01-15 |  600.00 |         3000.00 |
+|        3 | 2026-02-02 |  600.00 |         3600.00 |
+|        4 | 2026-02-12 | 2100.00 |         5700.00 |
+|        5 | 2026-03-01 |  900.00 |         6600.00 |
+|        6 | 2026-03-10 | 1440.00 |         8040.00 |
+|        7 | 2026-03-15 |  300.00 |         8340.00 |
+|        8 | 2026-03-20 |  100.00 |         8440.00 |
++----------+------------+---------+-----------------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-----------------+
+| inventory_value |
++-----------------+
+|        30340.00 |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+| id | select_type | table    | partitions | type  | possible_keys | key     | key_len | ref   | rows | filtered | Extra |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+|  1 | SIMPLE      | products | NULL       | const | PRIMARY       | PRIMARY | 4       | const |    1 |   100.00 | NULL  |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+1 row in set, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----+----------+------------+----------+------------+
+| id | customer | product    | quantity | unit_price |
++----+----------+------------+----------+------------+
+|  1 | Arun     | Keyboard   |        1 |    1200.00 |
+|  1 | Arun     | Mouse      |        2 |     600.00 |
+|  3 | Arun     | Bottle     |        2 |     300.00 |
+|  2 | Priya    | Notebook   |        5 |      80.00 |
+|  2 | Priya    | Pen        |       10 |      20.00 |
+|  6 | Priya    | Keyboard   |        1 |    1200.00 |
+|  6 | Priya    | Notebook   |        3 |      80.00 |
+|  4 | Kavin    | Mouse      |        1 |     600.00 |
+|  4 | Kavin    | Headphones |        1 |    1500.00 |
+|  8 | Kavin    | Pen        |        5 |      20.00 |
+|  5 | Meera    | Lunch box  |        2 |     450.00 |
+|  7 | Divya    | Bottle     |        1 |     300.00 |
++----+----------+------------+----------+------------+
+12 rows in set (0.00 sec)
+
+mysql> NOTEE
+mysql> SOURCE D:/CTS_sql/RetailIQ-Lite/analytics.sql
+Database changed
+Query OK, 0 rows affected (0.00 sec)
+
++----+-------------+------------+---------+---------+-------+
+| id | category_id | name       | price   | cost    | stock |
++----+-------------+------------+---------+---------+-------+
+|  1 |           1 | Keyboard   | 1200.00 |  800.00 |    15 |
+|  2 |           1 | Mouse      |  600.00 |  350.00 |     4 |
+|  3 |           2 | Notebook   |   80.00 |   45.00 |    40 |
+|  4 |           2 | Pen        |   20.00 |   10.00 |   100 |
+|  5 |           3 | Bottle     |  300.00 |  180.00 |     3 |
+|  6 |           3 | Lunch box  |  450.00 |  280.00 |    20 |
+|  7 |           1 | Headphones | 1500.00 | 1000.00 |     8 |
+|  8 |           2 | Folder     |  100.00 |   60.00 |     0 |
++----+-------------+------------+---------+---------+-------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++--------+-------+
+| name   | stock |
++--------+-------+
+| Folder |     0 |
+| Bottle |     3 |
+| Mouse  |     4 |
++--------+-------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+-------------+
+| name       | category    |
++------------+-------------+
+| Keyboard   | Electronics |
+| Mouse      | Electronics |
+| Headphones | Electronics |
+| Bottle     | Household   |
+| Lunch box  | Household   |
+| Notebook   | Stationery  |
+| Pen        | Stationery  |
+| Folder     | Stationery  |
++------------+-------------+
+8 rows in set (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++---------+--------------+
+| revenue | gross_profit |
++---------+--------------+
+| 8440.00 |      3180.00 |
++---------+--------------+
+1 row in set (0.02 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++---------+---------+
+| month   | revenue |
++---------+---------+
+| 2026-01 | 3000.00 |
+| 2026-02 | 2700.00 |
+| 2026-03 | 2740.00 |
++---------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------+----------+
+| name  | spending |
++-------+----------+
+| Arun  |  3000.00 |
+| Kavin |  2200.00 |
+| Priya |  2040.00 |
+| Meera |   900.00 |
+| Divya |   300.00 |
+| Ravi  |     0.00 |
++-------+----------+
+6 rows in set (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+-------+
+| name       | units |
++------------+-------+
+| Pen        |    15 |
+| Notebook   |     8 |
+| Mouse      |     3 |
+| Bottle     |     3 |
+| Keyboard   |     2 |
+| Lunch box  |     2 |
+| Headphones |     1 |
++------------+-------+
+7 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------------+---------+
+| name       | price   |
++------------+---------+
+| Keyboard   | 1200.00 |
+| Mouse      |  600.00 |
+| Headphones | 1500.00 |
++------------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+-----------+
+| customer_id | purchases |
++-------------+-----------+
+|           1 |         2 |
+|           2 |         2 |
+|           3 |         2 |
++-------------+-----------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++------+
+| name |
++------+
+| Ravi |
++------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+---------+
+| name        | revenue |
++-------------+---------+
+| Electronics | 5700.00 |
+| Household   | 1800.00 |
+| Stationery  |  940.00 |
++-------------+---------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+---------+------------+
+| customer_id | total   | sales_rank |
++-------------+---------+------------+
+|           1 | 3000.00 |          1 |
+|           3 | 2200.00 |          2 |
+|           2 | 2040.00 |          3 |
+|           4 |  900.00 |          4 |
+|           5 |  300.00 |          5 |
++-------------+---------+------------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----------+------------+---------+-----------------+
+| order_id | order_date | revenue | running_revenue |
++----------+------------+---------+-----------------+
+|        1 | 2026-01-05 | 2400.00 |         2400.00 |
+|        2 | 2026-01-15 |  600.00 |         3000.00 |
+|        3 | 2026-02-02 |  600.00 |         3600.00 |
+|        4 | 2026-02-12 | 2100.00 |         5700.00 |
+|        5 | 2026-03-01 |  900.00 |         6600.00 |
+|        6 | 2026-03-10 | 1440.00 |         8040.00 |
+|        7 | 2026-03-15 |  300.00 |         8340.00 |
+|        8 | 2026-03-20 |  100.00 |         8440.00 |
++----------+------------+---------+-----------------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-----------------+
+| inventory_value |
++-----------------+
+|        30340.00 |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+| id | select_type | table    | partitions | type  | possible_keys | key     | key_len | ref   | rows | filtered | Extra |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+|  1 | SIMPLE      | products | NULL       | const | PRIMARY       | PRIMARY | 4       | const |    1 |   100.00 | NULL  |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+1 row in set, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++----+----------+------------+----------+------------+
+| id | customer | product    | quantity | unit_price |
++----+----------+------------+----------+------------+
+|  1 | Arun     | Keyboard   |        1 |    1200.00 |
+|  1 | Arun     | Mouse      |        2 |     600.00 |
+|  3 | Arun     | Bottle     |        2 |     300.00 |
+|  2 | Priya    | Notebook   |        5 |      80.00 |
+|  2 | Priya    | Pen        |       10 |      20.00 |
+|  6 | Priya    | Keyboard   |        1 |    1200.00 |
+|  6 | Priya    | Notebook   |        3 |      80.00 |
+|  4 | Kavin    | Mouse      |        1 |     600.00 |
+|  4 | Kavin    | Headphones |        1 |    1500.00 |
+|  8 | Kavin    | Pen        |        5 |      20.00 |
+|  5 | Meera    | Lunch box  |        2 |     450.00 |
+|  7 | Divya    | Bottle     |        1 |     300.00 |
++----+----------+------------+----------+------------+
+12 rows in set (0.00 sec)
+
+mysql> NOTEE
